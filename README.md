@@ -17,3 +17,5 @@
 ## 그림 출처
 문신 도안은 [Openclipart](https://openclipart.org)의 CC0(퍼블릭 도메인) 원화를 바탕으로 색과 배경을 새로 입혀 합성했습니다. 한냐·뱀은 직접 만든 3D 형상에서 음영과 선을 뽑아 그렸고, 배경 물결도 직접 만들었습니다.
 목 문신 붓글씨는 Yuji Boku 글꼴(SIL Open Font License)로 만들었습니다.
+
+전신 캐릭터의 인체·의상 3D 모델은 [MakeHuman](http://www.makehumancommunity.org) 기본 에셋(CC0)을 가공해 썼습니다. 자세, 무기, 만화풍 셰이더는 직접 만들었습니다.
