@@ -1091,7 +1091,7 @@ const TURN={guard:.8,wind:.35,punch:1,hurt:.35,dodge:.6,block:.45,run0:1,run1:1,
 function g3head(S){const hb=G3.M.hb,h=[S.HD[hb*3],S.HD[hb*3+1],S.HD[hb*3+2]];const e=qrot(S.Q[hb],[S.eye[0]-h[0],S.eye[1]-h[1],(S.eye[2]-h[2])*.35]),up=qrot(S.Q[hb],[0,1,0]);return{x:S.P[hb][0]+e[0],y:S.P[hb][1]+e[1],z:S.P[hb][2],rot:Math.atan2(up[0],up[1])};}
 function renderBody3D(L,o,k){let pn=o.pose||'stand';if(pn==='stand'&&!L.weapon&&!o.plain){pn=stanceOf(L);if(L.fem&&pn==='behind')pn='hip';}const S=g3pose(pn,!!L.weapon,null,0,L.fem?'fem':L.body);
  const s=BU*.95,cv=g3draw(L,S,k,Object.assign({},o,{h3:1,blink:o.blink||pn==='hurt',view:{w:BW,h:BH,s,cx:BW/2,cy:290-8.45*s}}));return finishLight(cv,k,{rw:1.15,btm:.78,dark:'#b4adc6',ra:.5});}
-function renderBust3D(L,o,px){const S=g3pose('bust',false,null,0,L.fem?'fem':L.body),s=L.fem?52:45.5,k=px/256;const cv=g3draw(Object.assign({},L,{weapon:null}),S,k,Object.assign({},o,{h3:1,rt:rotM(-.16,.03),pv:[0,S.eye[1]-.4,.3],view:{w:256,h:256,s,cx:128,cy:(L.fem?106:103)+S.eye[1]*s,lw:.95}}));return finishLight(cv,k,{rw:2.2,btm:.70,dark:'#a59cba',ra:.5});}
+function renderBust3D(L,o,px){const S=g3pose('bust',false,null,0,L.fem?'fem':L.body),s=L.fem?66:45.5,k=px/256;const cv=g3draw(Object.assign({},L,{weapon:null}),S,k,Object.assign({},o,{h3:1,rt:rotM(-.16,.03),pv:[0,S.eye[1]-.4,.3],view:{w:256,h:256,s,cx:128,cy:(L.fem?104:103)+S.eye[1]*s,lw:.95}}));return finishLight(cv,k,{rw:2.2,btm:.70,dark:'#a59cba',ra:.5});}
 function renderBack3D(L,px){const S=g3pose('back',false,null,0,L.body),W=256,Hh=330,k=px/W,s=35,M=Object.assign({},L,{weapon:null,outfit:'bare'}),H=g3head(S),V={w:W,h:Hh,s,cx:128,cy:70+H.y*s,lw:1.1};const cv=g3draw(M,S,k,{h3:1,view:V});return finishLight(cv,k,{rw:2.4,btm:.75,dark:'#b0a8c2',ra:.45});}
 
 const rotM=(y,p)=>{const c=Math.cos(y),s=Math.sin(y),d=Math.cos(p),t=Math.sin(p);return[c,t*s,-d*s,0,d,t,s,-t*c,d*c];}; // 열 우선
@@ -1118,8 +1118,8 @@ const H3={geo:new Map(),face:new Map()};const D2R=Math.PI/180;let HSX=0;const FM
 /* 얼굴 그림(정면)을 텍스처로. 그림 좌표 x -48~48, y -70~70 */
 function faceTex(L,o){o=o||{};const key=JSON.stringify([L.pal.s,L.pal.h,L.beard,L.scar,L.eye,L.brow,L.eyeCol,L.jaw,L.seed,L.fem,L.pal.lip,L.tattoo==='tear',L.hair==='bald',L.body])+(o.blink?1:0)+(o.old?1:0)+(o.hurt?2:0);let c=H3.face.get(key);if(c)return[key,c];
  const K=6;c=document.createElement('canvas');c.width=96*K;c.height=140*K;const ctx=c.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';const T=skinA(L.pal.s);ctx.fillStyle=T.s;ctx.fillRect(0,0,c.width,c.height);ctx.scale(K,K);ctx.translate(48,70);
- if(L.fem){const r=partRng(L,5),V=[r(),r(),r(),r()];softIn(ctx,-26,13,15,9,.15,'#e8606a',.17);softIn(ctx,26,13,15,9,-.15,'#e8606a',.17);[-1,1].forEach(s=>{softIn(ctx,s*20,-9,16,6,0,T.sh2,.26);softIn(ctx,s*7,-9,4.5,9,0,T.sh2,.16);ctx.fillStyle=rgba(T.sh2,.45);ctx.beginPath();ctx.ellipse(s*3.7,24.2,1.9,.95,s*-.3,0,7);ctx.fill();});
-  mouthF(ctx,T,mix(L.pal.lip||'#c84a5a','#e8857c',L.outfit==='dress'?.12:.42),V);
+ if(L.fem){const r=partRng(L,5),V=[r(),r(),r(),r()],sN=parseInt(String(L.pal.s).slice(1),16),lu=((sN>>16)*.3+(sN>>8&255)*.59+(sN&255)*.11)/255,dkS=Math.max(0,Math.min(1,(.62-lu)/.14)),bA=.17*(1-dkS*.6);softIn(ctx,-26,13,15,9,.15,'#e8606a',bA);softIn(ctx,26,13,15,9,-.15,'#e8606a',bA);[-1,1].forEach(s=>{softIn(ctx,s*20,-9,16,6,0,T.sh2,.26);softIn(ctx,s*7,-9,4.5,9,0,T.sh2,.16);ctx.fillStyle=rgba(T.sh2,.45);ctx.beginPath();ctx.ellipse(s*3.7,24.2,1.9,.95,s*-.3,0,7);ctx.fill();});
+  mouthF(ctx,T,dkS>0?mix(mix(L.pal.lip||'#c84a5a','#7a2430',.5*dkS),T.s,.30*dkS):mix(L.pal.lip||'#c84a5a','#e8857c',L.outfit==='dress'?.12:.42),V);
   [-1,1].forEach(s=>{ctx.save();ctx.translate(s*20,-3);ctx.rotate(s*(.02-V[2]*.09));ctx.scale(1.10+V[3]*.05,1.12+V[2]*.06);ctx.translate(-s*20,3);eyeF(ctx,s,L,V);ctx.restore();});
   [-1,1].forEach(s=>{ctx.save();ctx.translate(s*20,-17);ctx.rotate(s*(.05-V[1]*.09));ctx.translate(-s*20,17);const bc=mix(hairA(L.pal.h).ln,hairA(L.pal.h).b,.35),bt=1+V[0]*.5;ctx.beginPath();ctx.moveTo(s*8.6,-14.6);ctx.quadraticCurveTo(s*8.6,-17-bt*.5,s*11,-17.4-bt*.5);ctx.quadraticCurveTo(s*24,-22.4-bt*.3,s*35,-17.6);ctx.quadraticCurveTo(s*24,-19.2,s*11.5,-14.8);ctx.closePath();ctx.fillStyle=rgba(bc,.80);ctx.fill();const R9=partRng(L,37);ctx.beginPath();for(let i=0;i<26;i++){const u=R9()*.9,x=9+u*24,y=-15.6-Math.sin(u*2.4)*3.4+R9()*1.2;tq(ctx,s*x,y+.9,s*(x+1.6),y-.6,s*(x+4),y-.8+u*1.5,.4);}ctx.fillStyle=rgba(bc,.7);ctx.fill();ctx.restore();});
   if(V[3]>.72){ctx.fillStyle='rgba(60,24,22,.85)';ctx.beginPath();const p=[[13,48],[-27,9],[27,16]][(V[0]*3)|0];ctx.arc(p[0],p[1],.75,0,7);ctx.fill();}
@@ -1924,7 +1924,7 @@ function loveTab(){S.lovers=S.lovers||[];const p=partner();const m=cm();const dc
  ${p?card(p):'<p>지금은 혼자다.</p>'}
  <div class="sec-t" style="padding-left:0">만남 찾기</div>
  ${Object.keys(LMEET).map(k=>{const M=LMEET[k];const c=Math.round(M.cost*m);return `<div class="opt"><div class="d"><b>${M.n}</b><small>${M.d}${c?' · '+fmt(c):''}</small></div><button onclick="goMeet('${k}')">AP1</button></div>`;}).join('')}
- ${S.lovers.filter(x=>x.stage===0).length?'<div class="sec-t" style="padding-left:0">아는 여자</div>'+S.lovers.filter(x=>x.stage===0).map(card).join(''):''}`;}
+ ${S.lovers.filter(x=>x.stage===0).length?'<div class="sec-t" style="padding-left:0">아는 여자 <small style="font-size:12px;color:var(--dim)">사진 누르면 3D로 돌려봄</small></div>'+S.lovers.filter(x=>x.stage===0).map(card).join(''):''}`;}
 function fullCities(){return Object.keys(CITY).filter(cid=>S.districts.filter(d=>d.city===cid).every(d=>d.owner==='P'));}
 
 /* ================== 숙적 (간부 기억 시스템) ================== */
